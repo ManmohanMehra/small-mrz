@@ -9,14 +9,9 @@ wheels/
 # Virtual environments
 .venv
 
-# OS & local data/training artifacts (never commit raw images, PII annotations, or .pt checkpoints)
+# OS & local data/training artifacts (never commit datasets, annotations, or .pt checkpoints)
 .DS_Store
-data/*
-!data/annotations/
-data/annotations/*
-!data/annotations/schema.json
-!data/annotations/ANNOTATION_GUIDELINES.md
-!data/annotations/label_studio_config.xml
+data/
 runs/
 .yolo_config/
 *.pt
