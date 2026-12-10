@@ -149,11 +149,6 @@ uv run pytest -v
 
 ---
 
-## Known Limitations
-
-- **Heavily blurred, low-resolution, or severely rotated/occluded captures** can still fail ICAO check digits (the validator intentionally rejects uncertain reads rather than guessing).
-- **Training dependencies** (`torch`, `ultralytics`) are isolated in optional `dev`/training scripts; production inference requires only `onnxruntime`, `opencv-python-headless`, `numpy`, `pillow`, and `fastapi`.
-
 ## License
 
 MIT License — see [LICENSE](LICENSE).
