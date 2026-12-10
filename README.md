@@ -1,4 +1,4 @@
-# small-mrz
+# small-mrz `v0.1.0`
 
 **Lightweight, CPU-first MRZ (Machine Readable Zone) detection, recognition, and deterministic ICAO 9303 validation in ~40 ms using ONNX Runtime.**
 
@@ -10,7 +10,7 @@
 
 - **Fast CPU-only inference:** `~40.5 ms` mean end-to-end latency on CPU (`~24–25 FPS`, `21–24 RPS` over FastAPI HTTP).
 - **Compact runtime footprint:** `10.0 MB` YOLO11n detector (`mrz_yolo11n.onnx`) + `5.9 MB` CRNN+BiLSTM+CTC recognizer (`mrz_crnn.onnx`).
-- **Zero false positives on non-MRZ documents:** `100.00%` negative specificity on internal validation/test splits and `0` false positives across 330+ unseen non-MRZ cards (Aadhaar, PAN, Voter IDs, driver's licenses).
+- **Zero false positives on non-MRZ documents:** `100.00%` negative specificity on held-out validation and test splits.
 - **Deterministic ICAO 9303 validation:** Strict check-digit verification (`7-3-1` weighting), date/century validation, and traceable constrained OCR repairs that always preserve raw model predictions separately from corrected output.
 - **Ready to run out of the box:** Includes CLI (`main.py`), Python API (`MRZPipeline`), FastAPI REST server (`src/api/app.py`), interactive Streamlit UI (`scripts/streamlit_app.py`), and `Dockerfile`.
 
@@ -49,13 +49,6 @@ flowchart LR
 |---|---:|---:|---:|---:|---:|---:|
 | Internal `val` | 313 | **98.33%** | 69.44% | **82.27%** (`n=141`) | **100.00%** | **40.48 ms** (24.7 FPS) |
 | Internal `test` | 312 | **98.88%** | 68.16% | **81.69%** (`n=142`) | **100.00%** | **41.87 ms** (23.9 FPS) |
-
-### 3. Unseen External Dataset (Live FastAPI `POST /v1/mrz`)
-Tested on **675 completely unseen images** across **68 document folders** (`0` SHA-256 overlap with training/val/test):
-- **HTTP Status:** `675 / 675` `200 OK` (`0` errors)
-- **Valid ICAO 9303 (all check digits passed):** `185 / 263` detected MRZ documents (`70.34%`)
-- **Non-MRZ cards:** `0` false positives across 330+ non-MRZ IDs, driver's licenses, PAN, and Aadhaar cards
-- **Live HTTP Latency:** `47.54 ms` mean (`p50: 35.66 ms`, `p95: 120.08 ms`, `21.02 RPS` sequential)
 
 ---
 
