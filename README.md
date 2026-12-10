@@ -12,7 +12,7 @@
 - **Compact runtime footprint:** `10.0 MB` YOLO11n detector (`mrz_yolo11n.onnx`) + `5.9 MB` CRNN+BiLSTM+CTC recognizer (`mrz_crnn.onnx`).
 - **Zero false positives on non-MRZ documents:** `100.00%` negative specificity on internal validation/test splits and `0` false positives across 330+ unseen non-MRZ cards (Aadhaar, PAN, Voter IDs, driver's licenses).
 - **Deterministic ICAO 9303 validation:** Strict check-digit verification (`7-3-1` weighting), date/century validation, and traceable constrained OCR repairs that always preserve raw model predictions separately from corrected output.
-- **Ready to run out of the box:** Includes CLI (`main.py`), Python API (`MRZPipeline`), FastAPI REST server (`src/api/app.py`), interactive Streamlit UI (`scripts/streamlit_app.py`), and `Dockerfile`.
+- **Ready to run out of the box:** Includes CLI (`main.py`), Python API (`MRZPipeline`), FastAPI REST server (`src/api/app.py`), interactive Streamlit UI (`demo/app.py`), and `Dockerfile`.
 
 ---
 
@@ -106,7 +106,7 @@ curl -X POST "http://127.0.0.1:8000/v1/mrz" \
 ### 4. Interactive Streamlit Test UI
 With FastAPI running on port `8000`:
 ```bash
-uv run streamlit run scripts/streamlit_app.py
+uv run streamlit run demo/app.py
 ```
 
 ### 5. Docker
@@ -133,7 +133,8 @@ small-mrz/
 │   ├── parser/                  # TD1 / TD2 / TD3 deterministic parser
 │   ├── validation/              # ICAO 9303 check digits, date logic, traceable OCR repair
 │   └── pipeline/                # End-to-end MRZPipeline & image validation
-├── scripts/                     # Training, evaluation, benchmarking, and Streamlit UI
+├── demo/app.py                  # Interactive Streamlit test UI
+├── scripts/                     # Model training, evaluation, and API benchmarking
 ├── tests/                       # 42 unit & API integration tests
 ├── Dockerfile
 └── pyproject.toml

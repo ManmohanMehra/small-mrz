@@ -3,7 +3,7 @@
 
 Run API + UI locally:
   1. uv run uvicorn src.api.app:app --host 127.0.0.1 --port 8000
-  2. uv run streamlit run scripts/streamlit_app.py
+  2. uv run streamlit run demo/app.py
 """
 
 from __future__ import annotations
