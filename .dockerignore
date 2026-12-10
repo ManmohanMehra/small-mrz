@@ -1,0 +1,9 @@
+data/
+runs/
+tests/
+scripts/
+.venv/
+.git/
+.yolo_config/
+**/__pycache__/
+*.pt

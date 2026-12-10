@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# OS & local data/training artifacts (never commit raw images, PII annotations, or .pt checkpoints)
+.DS_Store
+data/*
+!data/annotations/
+data/annotations/*
+!data/annotations/schema.json
+!data/annotations/ANNOTATION_GUIDELINES.md
+!data/annotations/label_studio_config.xml
+runs/
+.yolo_config/
+*.pt
+

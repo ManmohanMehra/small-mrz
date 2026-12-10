@@ -1,0 +1,40 @@
+[project]
+name = "small-mrz"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.165.2",
+    "imagehash>=4.3.2",
+    "numpy>=2.5.5",
+    "onnx>=1.23.2",
+    "onnxruntime>=1.32.0",
+    "opencv-python-headless>=5.1.0.95",
+    "pillow>=13.0.0",
+    "pytest>=9.2.0",
+    "python-multipart>=0.0.34",
+    "torch>=2.15.0",
+    "ultralytics>=8.4.228",
+    "uvicorn>=0.55.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[dependency-groups]
+# Minimal CPU inference footprint used by the Docker image.
+runtime = [
+    "fastapi>=0.165.2",
+    "numpy>=2.5.5",
+    "onnxruntime>=1.32.0",
+    "opencv-python-headless>=5.1.0.95",
+    "pillow>=13.0.0",
+    "python-multipart>=0.0.34",
+    "uvicorn>=0.55.0",
+]
+dev = [
+    "rapidocr>=3.10.0",
+    "streamlit>=1.68.0",
+]
