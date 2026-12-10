@@ -6,7 +6,6 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "fastapi>=0.165.2",
-    "imagehash>=4.3.2",
     "numpy>=2.5.5",
     "onnx>=1.23.2",
     "onnxruntime>=1.32.0",
@@ -35,6 +34,5 @@ runtime = [
     "uvicorn>=0.55.0",
 ]
 dev = [
-    "rapidocr>=3.10.0",
     "streamlit>=1.68.0",
 ]

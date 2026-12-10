@@ -13,10 +13,42 @@ from dataclasses import dataclass
 import cv2
 import numpy as np
 
-from src.preprocessing.mrz_locator import order_quad_points, rectify_quad
-
 DEFAULT_LINE_HEIGHT = 48
 DEFAULT_LINE_WIDTH = 576
+
+
+def order_quad_points(pts: np.ndarray) -> np.ndarray:
+    """Order 4 corner points clockwise starting from top-left: [TL, TR, BR, BL]."""
+    pts = np.asarray(pts, dtype=np.float32).reshape(4, 2)
+    s = pts.sum(axis=1)
+    diff = np.diff(pts, axis=1).reshape(-1)
+    ordered = np.zeros((4, 2), dtype=np.float32)
+    ordered[0] = pts[np.argmin(s)]      # top-left
+    ordered[2] = pts[np.argmax(s)]      # bottom-right
+    ordered[1] = pts[np.argmin(diff)]   # top-right
+    ordered[3] = pts[np.argmax(diff)]   # bottom-left
+    return ordered
+
+
+def rectify_quad(bgr_img: np.ndarray, quad_xy: np.ndarray, target_height: int = 128) -> np.ndarray:
+    """Perspective-warp a 4-corner MRZ quad into a clean horizontal strip."""
+    quad = order_quad_points(quad_xy)
+    w_top = float(np.linalg.norm(quad[1] - quad[0]))
+    w_bot = float(np.linalg.norm(quad[2] - quad[3]))
+    h_left = float(np.linalg.norm(quad[3] - quad[0]))
+    h_right = float(np.linalg.norm(quad[2] - quad[1]))
+
+    src_w = max(w_top, w_bot, 1.0)
+    src_h = max(h_left, h_right, 1.0)
+    dst_h = max(32, target_height)
+    dst_w = max(64, int(round(dst_h * (src_w / src_h))))
+
+    dst = np.array(
+        [[0, 0], [dst_w - 1, 0], [dst_w - 1, dst_h - 1], [0, dst_h - 1]],
+        dtype=np.float32,
+    )
+    matrix = cv2.getPerspectiveTransform(quad, dst)
+    return cv2.warpPerspective(bgr_img, matrix, (dst_w, dst_h), flags=cv2.INTER_CUBIC)
 
 
 @dataclass(frozen=True)

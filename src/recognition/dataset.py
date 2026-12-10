@@ -14,7 +14,7 @@ import numpy as np
 import torch
 from torch.utils.data import Dataset
 
-from src.preprocessing.dataset_prep import SPLIT_NAMES
+SPLIT_NAMES = ("train", "val", "test")
 from src.preprocessing.rectification import (
     DEFAULT_LINE_HEIGHT,
     DEFAULT_LINE_WIDTH,

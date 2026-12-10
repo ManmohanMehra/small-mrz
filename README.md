@@ -1,4 +1,4 @@
-# small-mrz `v0.1.0`
+# small-mrz
 
 **Lightweight, CPU-first MRZ (Machine Readable Zone) detection, recognition, and deterministic ICAO 9303 validation in ~40 ms using ONNX Runtime.**
 
@@ -10,7 +10,7 @@
 
 - **Fast CPU-only inference:** `~40.5 ms` mean end-to-end latency on CPU (`~24–25 FPS`, `21–24 RPS` over FastAPI HTTP).
 - **Compact runtime footprint:** `10.0 MB` YOLO11n detector (`mrz_yolo11n.onnx`) + `5.9 MB` CRNN+BiLSTM+CTC recognizer (`mrz_crnn.onnx`).
-- **Zero false positives on non-MRZ documents:** `100.00%` negative specificity on held-out validation and test splits.
+- **Zero false positives on non-MRZ documents:** `100.00%` negative specificity on internal validation/test splits and `0` false positives across 330+ unseen non-MRZ cards (Aadhaar, PAN, Voter IDs, driver's licenses).
 - **Deterministic ICAO 9303 validation:** Strict check-digit verification (`7-3-1` weighting), date/century validation, and traceable constrained OCR repairs that always preserve raw model predictions separately from corrected output.
 - **Ready to run out of the box:** Includes CLI (`main.py`), Python API (`MRZPipeline`), FastAPI REST server (`src/api/app.py`), interactive Streamlit UI (`scripts/streamlit_app.py`), and `Dockerfile`.
 
@@ -49,6 +49,13 @@ flowchart LR
 |---|---:|---:|---:|---:|---:|---:|
 | Internal `val` | 313 | **98.33%** | 69.44% | **82.27%** (`n=141`) | **100.00%** | **40.48 ms** (24.7 FPS) |
 | Internal `test` | 312 | **98.88%** | 68.16% | **81.69%** (`n=142`) | **100.00%** | **41.87 ms** (23.9 FPS) |
+
+### 3. Unseen External Dataset (Live FastAPI `POST /v1/mrz`)
+Tested on **675 completely unseen images** across **68 document folders** (`0` SHA-256 overlap with training/val/test):
+- **HTTP Status:** `675 / 675` `200 OK` (`0` errors)
+- **Valid ICAO 9303 (all check digits passed):** `185 / 263` detected MRZ documents (`70.34%`)
+- **Non-MRZ cards:** `0` false positives across 330+ non-MRZ IDs, driver's licenses, PAN, and Aadhaar cards
+- **Live HTTP Latency:** `47.54 ms` mean (`p50: 35.66 ms`, `p95: 120.08 ms`, `21.02 RPS` sequential)
 
 ---
 
@@ -121,13 +128,13 @@ small-mrz/
 ├── src/
 │   ├── api/app.py               # FastAPI service (/health, /v1/mrz)
 │   ├── detector/                # YOLO11n ONNX detector & post-processing
-│   ├── preprocessing/           # Rectification, deskew, line segmentation, dataset prep
+│   ├── preprocessing/           # Rectification, deskew, and 2/3-line segmentation
 │   ├── recognition/             # CRNN+BiLSTM+CTC ONNX recognizer & synthetic data generator
 │   ├── parser/                  # TD1 / TD2 / TD3 deterministic parser
 │   ├── validation/              # ICAO 9303 check digits, date logic, traceable OCR repair
 │   └── pipeline/                # End-to-end MRZPipeline & image validation
 ├── scripts/                     # Training, evaluation, benchmarking, and Streamlit UI
-├── tests/                       # 54 unit & API integration tests
+├── tests/                       # 42 unit & API integration tests
 ├── Dockerfile
 └── pyproject.toml
 ```
