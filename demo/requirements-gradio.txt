@@ -1,0 +1,3 @@
+# Minimal requirements for a free CPU Gradio Hugging Face Space
+# (Gradio is pre-installed by the HF Spaces Gradio SDK; small-mrz bundles both ONNX models)
+small-mrz>=0.1.0
