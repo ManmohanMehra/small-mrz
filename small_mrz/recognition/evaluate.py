@@ -11,10 +11,10 @@ from typing import Any
 import cv2
 import numpy as np
 
-from src.parser import parse_mrz
-from src.recognition.dataset import load_manifest
-from src.recognition.recognizer import MRZRecognizer
-from src.recognition.vocab import character_error_rate
+from small_mrz.parser import parse_mrz
+from small_mrz.recognition.dataset import load_manifest
+from small_mrz.recognition.recognizer import MRZRecognizer
+from small_mrz.recognition.vocab import character_error_rate
 
 
 @dataclass

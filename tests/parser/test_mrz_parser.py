@@ -5,8 +5,8 @@ from __future__ import annotations
 import json
 from datetime import date
 
-from src.parser import MRZFormat, parse_mrz
-from src.validation.checksum import compute_check_digit
+from small_mrz.parser import MRZFormat, parse_mrz
+from small_mrz.validation.checksum import compute_check_digit
 
 REF_DATE = date(2026, 12, 6)
 

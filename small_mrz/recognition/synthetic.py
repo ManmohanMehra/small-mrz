@@ -14,12 +14,12 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from src.preprocessing.rectification import (
+from small_mrz.preprocessing.rectification import (
     DEFAULT_LINE_HEIGHT,
     DEFAULT_LINE_WIDTH,
     normalize_line_image,
 )
-from src.validation.checksum import compute_check_digit
+from small_mrz.validation.checksum import compute_check_digit
 
 _ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 _ALNUM = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"

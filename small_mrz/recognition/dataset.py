@@ -15,15 +15,15 @@ import torch
 from torch.utils.data import Dataset
 
 SPLIT_NAMES = ("train", "val", "test")
-from src.preprocessing.rectification import (
+from small_mrz.preprocessing.rectification import (
     DEFAULT_LINE_HEIGHT,
     DEFAULT_LINE_WIDTH,
     rectify_from_bbox,
     rectify_from_quad,
 )
-from src.parser import parse_mrz
-from src.recognition.synthetic import generate_valid_mrz_lines, render_synthetic_line
-from src.recognition.vocab import encode_text
+from small_mrz.parser import parse_mrz
+from small_mrz.recognition.synthetic import generate_valid_mrz_lines, render_synthetic_line
+from small_mrz.recognition.vocab import encode_text
 
 _VALID_MRZ_LINE_RE = re.compile(r"^[A-Z0-9<]{20,48}$")
 

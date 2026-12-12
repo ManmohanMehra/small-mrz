@@ -11,9 +11,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from src.detector.detector import MRZDetector
-from src.detector.models import LatencyBenchmark, MRZBox, SplitEvalReport
-from src.detector.postprocess import compute_iou_matrix
+from small_mrz.detector.detector import MRZDetector
+from small_mrz.detector.models import LatencyBenchmark, MRZBox, SplitEvalReport
+from small_mrz.detector.postprocess import compute_iou_matrix
 
 
 def match_predictions(

@@ -5,9 +5,9 @@ from __future__ import annotations
 import re
 from datetime import date
 
-from src.parser.models import FORMAT_SPECS, MRZFields, MRZFormat, ValidationReport
-from src.validation.checksum import verify_check_digit
-from src.validation.dates import parse_birth_date, parse_expiry_date, validate_date_logic
+from small_mrz.parser.models import FORMAT_SPECS, MRZFields, MRZFormat, ValidationReport
+from small_mrz.validation.checksum import verify_check_digit
+from small_mrz.validation.dates import parse_birth_date, parse_expiry_date, validate_date_logic
 
 _ALLOWED_MRZ_RE = re.compile(r"^[A-Z0-9<]+$")
 _COUNTRY_CODE_RE = re.compile(r"^[A-Z<]{3}$")

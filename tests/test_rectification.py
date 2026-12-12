@@ -5,7 +5,7 @@ from __future__ import annotations
 import cv2
 import numpy as np
 
-from src.preprocessing.rectification import (
+from small_mrz.preprocessing.rectification import (
     DEFAULT_LINE_HEIGHT,
     DEFAULT_LINE_WIDTH,
     deskew_crop,

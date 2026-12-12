@@ -9,12 +9,14 @@ from typing import Any
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 
-from src.detector import MRZDetector
-from src.pipeline import ImageValidationError, MRZPipeline
-from src.recognition import MRZRecognizer
+from small_mrz import default_model_paths
+from small_mrz.detector import MRZDetector
+from small_mrz.pipeline import ImageValidationError, MRZPipeline
+from small_mrz.recognition import MRZRecognizer
 
-DETECTOR_PATH = Path(os.getenv("MRZ_DETECTOR_MODEL", "models/detector/mrz_yolo11n.onnx"))
-RECOGNIZER_PATH = Path(os.getenv("MRZ_RECOGNIZER_MODEL", "models/recognizer/mrz_crnn.onnx"))
+_DEFAULT_DET, _DEFAULT_REC = default_model_paths()
+DETECTOR_PATH = Path(os.getenv("MRZ_DETECTOR_MODEL", str(_DEFAULT_DET)))
+RECOGNIZER_PATH = Path(os.getenv("MRZ_RECOGNIZER_MODEL", str(_DEFAULT_REC)))
 NUM_THREADS = int(os.getenv("MRZ_ORT_THREADS", "2"))
 DET_CONF = float(os.getenv("MRZ_DET_CONF", "0.25"))
 

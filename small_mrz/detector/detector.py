@@ -9,8 +9,8 @@ from typing import Any
 import cv2
 import numpy as np
 
-from src.detector.models import DetectionResult, MRZBox
-from src.detector.postprocess import decode_yolo_output, preprocess_for_onnx
+from small_mrz.detector.models import DetectionResult, MRZBox
+from small_mrz.detector.postprocess import decode_yolo_output, preprocess_for_onnx
 
 
 class MRZDetector:

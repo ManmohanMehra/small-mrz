@@ -1,38 +1,99 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
 [project]
 name = "small-mrz"
 version = "0.1.0"
 description = "Lightweight CPU-first MRZ detection, recognition, and deterministic ICAO 9303 validation using ONNX Runtime."
 readme = "README.md"
-requires-python = ">=3.13"
-dependencies = [
-    "fastapi>=0.165.2",
-    "numpy>=2.5.5",
-    "onnx>=1.23.2",
-    "onnxruntime>=1.32.0",
-    "opencv-python-headless>=5.1.0.95",
-    "pillow>=13.0.0",
-    "pytest>=9.2.0",
-    "python-multipart>=0.0.34",
-    "torch>=2.15.0",
-    "ultralytics>=8.4.228",
-    "uvicorn>=0.55.0",
+license = { file = "LICENSE" }
+authors = [{ name = "Manmohan Mehra" }]
+requires-python = ">=3.10"
+keywords = [
+    "mrz",
+    "ocr",
+    "onnx",
+    "onnxruntime",
+    "passport",
+    "icao-9303",
+    "computer-vision",
+    "document-parsing",
+    "yolo",
 ]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+# Minimal CPU-only ONNX inference footprint (no PyTorch or Ultralytics required).
+dependencies = [
+    "numpy>=1.26.0",
+    "onnxruntime>=1.19.0",
+    "opencv-python-headless>=4.10.0",
+    "pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.115.0",
+    "python-multipart>=0.0.12",
+    "uvicorn>=0.30.0",
+]
+demo = [
+    "httpx>=0.27.0",
+    "streamlit>=1.40.0",
+]
+train = [
+    "onnx>=1.17.0",
+    "torch>=2.5.0",
+    "ultralytics>=8.3.0",
+]
+
+[project.scripts]
+small-mrz = "small_mrz.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ManmohanMehra/small-mrz"
+Repository = "https://github.com/ManmohanMehra/small-mrz"
+Issues = "https://github.com/ManmohanMehra/small-mrz/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["small_mrz"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"models/detector/mrz_yolo11n.onnx" = "small_mrz/models/detector/mrz_yolo11n.onnx"
+"models/recognizer/mrz_crnn.onnx" = "small_mrz/models/recognizer/mrz_crnn.onnx"
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
 
 [dependency-groups]
-# Minimal CPU inference footprint used by the Docker image.
+# Minimal CPU inference + API footprint used by the Docker image.
 runtime = [
-    "fastapi>=0.165.2",
-    "numpy>=2.5.5",
-    "onnxruntime>=1.32.0",
-    "opencv-python-headless>=5.1.0.95",
-    "pillow>=13.0.0",
-    "python-multipart>=0.0.34",
-    "uvicorn>=0.55.0",
+    "fastapi>=0.115.0",
+    "numpy>=1.26.0",
+    "onnxruntime>=1.19.0",
+    "opencv-python-headless>=4.10.0",
+    "pillow>=10.0.0",
+    "python-multipart>=0.0.12",
+    "uvicorn>=0.30.0",
 ]
 dev = [
-    "streamlit>=1.68.0",
+    "fastapi>=0.115.0",
+    "httpx>=0.27.0",
+    "onnx>=1.17.0",
+    "pytest>=8.3.0",
+    "python-multipart>=0.0.12",
+    "streamlit>=1.40.0",
+    "torch>=2.5.0",
+    "ultralytics>=8.3.0",
+    "uvicorn>=0.30.0",
 ]

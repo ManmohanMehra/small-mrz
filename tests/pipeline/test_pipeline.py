@@ -6,14 +6,14 @@ import cv2
 import numpy as np
 import pytest
 
-from src.detector.models import DetectionResult, MRZBox
-from src.pipeline import (
+from small_mrz.detector.models import DetectionResult, MRZBox
+from small_mrz.pipeline import (
     ImageValidationError,
     MRZPipeline,
     align_filler_lengths,
     validate_and_decode_image,
 )
-from src.recognition.recognizer import RecognitionResult
+from small_mrz.recognition.recognizer import RecognitionResult
 
 ICAO_TD3 = [
     "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<",

@@ -12,7 +12,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libglib2.0-0 \
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project --only-group runtime
 
-COPY src ./src
+COPY small_mrz ./small_mrz
 COPY models ./models
 
 ENV MRZ_DETECTOR_MODEL=/app/models/detector/mrz_yolo11n.onnx \
@@ -21,4 +21,4 @@ ENV MRZ_DETECTOR_MODEL=/app/models/detector/mrz_yolo11n.onnx \
 
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s CMD python -c "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health')"
-CMD ["uvicorn", "src.api.app:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "small_mrz.api.app:app", "--host", "0.0.0.0", "--port", "8000"]

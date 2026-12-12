@@ -14,7 +14,7 @@
 - **Compact runtime footprint:** `10.0 MB` YOLO11n detector (`mrz_yolo11n.onnx`) + `5.9 MB` CRNN+BiLSTM+CTC recognizer (`mrz_crnn.onnx`).
 - **Zero false positives on non-MRZ documents:** `100.00%` negative specificity on internal validation/test splits and `0` false positives across 330+ unseen non-MRZ cards (Aadhaar, PAN, Voter IDs, driver's licenses).
 - **Deterministic ICAO 9303 validation:** Strict check-digit verification (`7-3-1` weighting), date/century validation, and traceable constrained OCR repairs that always preserve raw model predictions separately from corrected output.
-- **Ready to run out of the box:** Includes CLI (`main.py`), Python API (`MRZPipeline`), FastAPI REST server (`src/api/app.py`), interactive Streamlit UI (`demo/app.py`), and `Dockerfile`.
+- **Ready to run out of the box:** Includes CLI (`small-mrz`), Python API (`extract_mrz` / `MRZPipeline`), FastAPI REST server (`small_mrz.api.app`), interactive Streamlit UI (`demo/app.py`), and `Dockerfile`.
 
 ---
 
@@ -31,7 +31,7 @@ flowchart LR
 ```
 
 ### Engineering Design Principles
-- **Independent components:** Detector (`src/detector`), rectification (`src/preprocessing/rectification.py`), recognizer (`src/recognition`), and ICAO 9303 parser/validator (`src/parser`, `src/validation`) are decoupled and independently testable.
+- **Independent components:** Detector (`small_mrz/detector`), rectification (`small_mrz/preprocessing/rectification.py`), recognizer (`small_mrz/recognition`), and ICAO 9303 parser/validator (`small_mrz/parser`, `small_mrz/validation`) are decoupled and independently testable.
 - **Leakage-free evaluation:** Training, validation, and test splits (`70/15/15`) are grouped by document identity with SHA-256 deduplication.
 - **Raw vs. corrected separation:** Every response preserves `recognition.raw_lines` untouched alongside `corrected_lines` and an explicit `corrections` audit log.
 
@@ -63,8 +63,15 @@ Tested on **675 completely unseen images** across **68 document folders** (`0` S
 
 ## Quickstart
 
-This project uses [`uv`](https://docs.astral.sh/uv/) for dependency and environment management.
+### Install from PyPI (CPU-only, ~14 MB wheel with bundled ONNX models)
+```bash
+pip install small-mrz        # or: uv add small-mrz
+# Optional extras:
+pip install "small-mrz[api]"  # FastAPI + Uvicorn server
+pip install "small-mrz[demo]" # Streamlit interactive UI
+```
 
+### Or Clone for Local Development
 ```bash
 git clone https://github.com/ManmohanMehra/small-mrz.git
 cd small-mrz
@@ -73,27 +80,22 @@ uv sync
 
 ### 1. CLI (Single Image → JSON)
 ```bash
-uv run python main.py path/to/passport.jpg
+small-mrz docs/samples/specimen_td3_valid.jpg
+# Or via uv in a cloned repo:
+uv run small-mrz docs/samples/specimen_td3_valid.jpg
 ```
 
 ### 2. Python API
 ```python
-from pathlib import Path
-from src.detector.detector import MRZDetector
-from src.pipeline.engine import MRZPipeline
-from src.recognition.recognizer import MRZRecognizer
+from small_mrz import extract_mrz
 
-pipeline = MRZPipeline(
-    detector=MRZDetector(Path("models/detector/mrz_yolo11n.onnx")),
-    recognizer=MRZRecognizer(Path("models/recognizer/mrz_crnn.onnx")),
-)
-result = pipeline.process("path/to/passport.jpg")
-print(result.to_dict())
+result = extract_mrz("docs/samples/specimen_td3_valid.jpg")
+print(result["valid"], result["primary_mrz"]["fields"])
 ```
 
 ### 3. FastAPI REST Server
 ```bash
-uv run uvicorn src.api.app:app --host 0.0.0.0 --port 8000
+uv run uvicorn small_mrz.api.app:app --host 0.0.0.0 --port 8000
 ```
 
 Endpoints:
@@ -127,7 +129,9 @@ small-mrz/
 ├── models/
 │   ├── detector/mrz_yolo11n.onnx
 │   └── recognizer/mrz_crnn.onnx
-├── src/
+├── small_mrz/                   # Installable Python package (bundled with ONNX models in wheel)
+│   ├── __init__.py              # Public API: extract_mrz(), create_pipeline(), MRZPipeline
+│   ├── cli.py                   # `small-mrz` console script
 │   ├── api/app.py               # FastAPI service (/health, /v1/mrz)
 │   ├── detector/                # YOLO11n ONNX detector & post-processing
 │   ├── preprocessing/           # Rectification, deskew, and 2/3-line segmentation

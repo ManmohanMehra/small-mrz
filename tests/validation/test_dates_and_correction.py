@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from datetime import date
 
-from src.parser import MRZFormat, parse_mrz
-from src.validation.dates import (
+from small_mrz.parser import MRZFormat, parse_mrz
+from small_mrz.validation.dates import (
     is_valid_calendar_yymmdd,
     parse_birth_date,
     parse_expiry_date,

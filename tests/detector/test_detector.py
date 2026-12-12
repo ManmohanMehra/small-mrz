@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from src.detector import (
+from small_mrz.detector import (
     MRZBox,
     compute_ap,
     compute_iou_matrix,

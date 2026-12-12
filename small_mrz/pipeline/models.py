@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Any
 
-from src.detector.models import MRZBox
-from src.parser.models import MRZParseResult
+from small_mrz.detector.models import MRZBox
+from small_mrz.parser.models import MRZParseResult
 
 
 @dataclass(frozen=True)

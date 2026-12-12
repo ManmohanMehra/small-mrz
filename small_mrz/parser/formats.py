@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from datetime import date
 
-from src.parser.models import FORMAT_SPECS, MRZFields, MRZFormat
-from src.validation.dates import parse_birth_date, parse_expiry_date
+from small_mrz.parser.models import FORMAT_SPECS, MRZFields, MRZFormat
+from small_mrz.validation.dates import parse_birth_date, parse_expiry_date
 
 
 def detect_format(lines: list[str]) -> MRZFormat:

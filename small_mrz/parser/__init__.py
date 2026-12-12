@@ -1,14 +1,14 @@
 """Standalone deterministic ICAO 9303 MRZ parser package."""
 
-from src.parser.formats import FORMAT_SPECS, detect_format, extract_fields, parse_names
-from src.parser.models import (
+from small_mrz.parser.formats import FORMAT_SPECS, detect_format, extract_fields, parse_names
+from small_mrz.parser.models import (
     CorrectionRecord,
     MRZFields,
     MRZFormat,
     MRZParseResult,
     ValidationReport,
 )
-from src.parser.mrz_parser import parse_mrz
+from small_mrz.parser.mrz_parser import parse_mrz
 
 __all__ = [
     "CorrectionRecord",

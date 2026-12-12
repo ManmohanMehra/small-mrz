@@ -14,9 +14,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.detector.detector import MRZDetector
-from src.detector.evaluate import benchmark_cpu_latency, evaluate_detector_on_split
-from src.detector.models import LatencyBenchmark, SplitEvalReport
+from small_mrz.detector.detector import MRZDetector
+from small_mrz.detector.evaluate import benchmark_cpu_latency, evaluate_detector_on_split
+from small_mrz.detector.models import LatencyBenchmark, SplitEvalReport
 
 
 def _render_markdown(
@@ -108,7 +108,7 @@ def _check_pt_onnx_parity(
     image_paths: list[Path],
 ) -> dict[str, Any]:
     """Compare PyTorch vs ONNX Runtime predictions on identical images."""
-    from src.detector.postprocess import compute_iou_matrix
+    from small_mrz.detector.postprocess import compute_iou_matrix
     import numpy as np
 
     same_count = 0

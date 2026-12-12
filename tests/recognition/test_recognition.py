@@ -9,8 +9,8 @@ import numpy as np
 import pytest
 import torch
 
-from src.parser import parse_mrz
-from src.recognition import (
+from small_mrz.parser import parse_mrz
+from small_mrz.recognition import (
     BLANK_INDEX,
     MRZCRNN,
     MRZRecognizer,
@@ -20,8 +20,8 @@ from src.recognition import (
     encode_text,
     levenshtein_distance,
 )
-from src.recognition.synthetic import generate_valid_mrz_lines, render_synthetic_line
-from src.recognition.vocab import CHAR_TO_IDX
+from small_mrz.recognition.synthetic import generate_valid_mrz_lines, render_synthetic_line
+from small_mrz.recognition.vocab import CHAR_TO_IDX
 from scripts.train_recognizer import export_crnn_to_onnx
 
 

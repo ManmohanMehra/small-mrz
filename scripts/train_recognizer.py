@@ -19,16 +19,16 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.recognition.dataset import (
+from small_mrz.recognition.dataset import (
     MRZRecognitionDataset,
     ctc_collate_fn,
     load_manifest,
     prepare_real_recognition_crops,
 )
-from src.recognition.evaluate import RecognizerEvalReport, evaluate_recognizer_on_split
-from src.recognition.model import MRZCRNN
-from src.recognition.recognizer import MRZRecognizer
-from src.recognition.vocab import BLANK_INDEX, character_error_rate, ctc_greedy_decode
+from small_mrz.recognition.evaluate import RecognizerEvalReport, evaluate_recognizer_on_split
+from small_mrz.recognition.model import MRZCRNN
+from small_mrz.recognition.recognizer import MRZRecognizer
+from small_mrz.recognition.vocab import BLANK_INDEX, character_error_rate, ctc_greedy_decode
 
 
 def select_device(requested: str) -> str:

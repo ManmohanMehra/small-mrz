@@ -12,9 +12,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from src.parser.models import CorrectionRecord, MRZFormat
-from src.validation.checksum import verify_check_digit
-from src.validation.dates import is_valid_calendar_yymmdd
+from small_mrz.parser.models import CorrectionRecord, MRZFormat
+from small_mrz.validation.checksum import verify_check_digit
+from small_mrz.validation.dates import is_valid_calendar_yymmdd
 
 # Unambiguous OCR confusion maps for strictly typed fields.
 ALPHA_TO_DIGIT: dict[str, str] = {

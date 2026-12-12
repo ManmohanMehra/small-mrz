@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from src.validation.checksum import char_value, compute_check_digit, verify_check_digit
+from small_mrz.validation.checksum import char_value, compute_check_digit, verify_check_digit
 
 
 @pytest.mark.parametrize(

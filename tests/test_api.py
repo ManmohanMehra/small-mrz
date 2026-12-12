@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 from fastapi.testclient import TestClient
 
-from src.api.app import app
+from small_mrz.api.app import app
 
 SAMPLE_POS = Path("data/processed/canonical/IND_PASSPORT/img_00702.jpg")
 SAMPLE_NEG = Path("data/processed/canonical/IND_AADHAAR/img_00512.jpg")

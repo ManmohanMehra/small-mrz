@@ -17,10 +17,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.detector import MRZDetector
-from src.parser import parse_mrz
-from src.pipeline import MRZPipeline
-from src.recognition import MRZRecognizer, character_error_rate
+from small_mrz.detector import MRZDetector
+from small_mrz.parser import parse_mrz
+from small_mrz.pipeline import MRZPipeline
+from small_mrz.recognition import MRZRecognizer, character_error_rate
 
 FIELD_NAMES = (
     "document_type",

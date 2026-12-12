@@ -1,6 +1,6 @@
 """Preprocessing, dataset preparation, and Phase 3 MRZ rectification utilities."""
 
-from src.preprocessing.rectification import (
+from small_mrz.preprocessing.rectification import (
     DEFAULT_LINE_HEIGHT,
     DEFAULT_LINE_WIDTH,
     RectifiedMRZ,

@@ -9,12 +9,12 @@ from typing import Any
 
 import numpy as np
 
-from src.preprocessing.rectification import (
+from small_mrz.preprocessing.rectification import (
     DEFAULT_LINE_HEIGHT,
     DEFAULT_LINE_WIDTH,
     normalize_line_image,
 )
-from src.recognition.vocab import ctc_greedy_decode
+from small_mrz.recognition.vocab import ctc_greedy_decode
 
 
 @dataclass(frozen=True)
@@ -75,7 +75,7 @@ class MRZRecognizer:
 
     def _init_pytorch_model(self) -> None:
         import torch
-        from src.recognition.model import MRZCRNN
+        from small_mrz.recognition.model import MRZCRNN
 
         ckpt = torch.load(self.model_path, map_location=self.device, weights_only=True)
         state = ckpt["model_state_dict"] if isinstance(ckpt, dict) and "model_state_dict" in ckpt else ckpt

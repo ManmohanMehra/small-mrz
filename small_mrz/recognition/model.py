@@ -14,7 +14,7 @@ from __future__ import annotations
 import torch
 import torch.nn as nn
 
-from src.recognition.vocab import NUM_CLASSES
+from small_mrz.recognition.vocab import NUM_CLASSES
 
 
 class _ConvBlock(nn.Module):

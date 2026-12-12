@@ -5,10 +5,10 @@ from __future__ import annotations
 from collections.abc import Sequence
 from datetime import date
 
-from src.parser.formats import detect_format, extract_fields
-from src.parser.models import CorrectionRecord, MRZFormat, MRZParseResult
-from src.validation.correction import correct_mrz_lines
-from src.validation.validator import validate_mrz
+from small_mrz.parser.formats import detect_format, extract_fields
+from small_mrz.parser.models import CorrectionRecord, MRZFormat, MRZParseResult
+from small_mrz.validation.correction import correct_mrz_lines
+from small_mrz.validation.validator import validate_mrz
 
 
 def _normalize_input_lines(raw_input: str | Sequence[str]) -> list[str]:

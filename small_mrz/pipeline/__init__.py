@@ -1,12 +1,12 @@
 """Phase 5 End-to-End MRZ Recognition Pipeline package."""
 
-from src.pipeline.engine import MRZPipeline, align_filler_lengths
-from src.pipeline.image_validation import (
+from small_mrz.pipeline.engine import MRZPipeline, align_filler_lengths
+from small_mrz.pipeline.image_validation import (
     ImageValidationError,
     ValidatedImage,
     validate_and_decode_image,
 )
-from src.pipeline.models import MRZRegionOutput, PipelineResponse, StageTimingsMs
+from small_mrz.pipeline.models import MRZRegionOutput, PipelineResponse, StageTimingsMs
 
 __all__ = [
     "ImageValidationError",

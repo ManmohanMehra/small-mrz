@@ -4,7 +4,7 @@
 Run standalone (no FastAPI server needed — works directly on Hugging Face Spaces):
   uv run streamlit run demo/app.py
 
-Or connect to a running FastAPI server (`uv run uvicorn src.api.app:app --port 8000`)
+Or connect to a running FastAPI server (`uv run uvicorn small_mrz.api.app:app --port 8000`)
 by switching Inference Mode to "FastAPI Server (HTTP)" in the sidebar.
 """
 
@@ -40,9 +40,9 @@ BUILTIN_SPECIMENS = [
 @st.cache_resource(show_spinner="Loading ONNX models...")
 def load_local_pipeline() -> Any:
     """Load standalone CPU ONNX MRZPipeline for zero-ops local & HF Spaces inference."""
-    from src.detector.detector import MRZDetector
-    from src.pipeline.engine import MRZPipeline
-    from src.recognition.recognizer import MRZRecognizer
+    from small_mrz.detector.detector import MRZDetector
+    from small_mrz.pipeline.engine import MRZPipeline
+    from small_mrz.recognition.recognizer import MRZRecognizer
 
     detector = MRZDetector(ROOT_DIR / "models/detector/mrz_yolo11n.onnx")
     recognizer = MRZRecognizer(ROOT_DIR / "models/recognizer/mrz_crnn.onnx")
@@ -201,7 +201,7 @@ def main() -> None:
                 st.success(f"Connected (`{health_info.get('detector')}` + `{health_info.get('recognizer')}`)")
             else:
                 st.error("API offline")
-                st.caption("Start server:\n`uv run uvicorn src.api.app:app --port 8000`")
+                st.caption("Start server:\n`uv run uvicorn small_mrz.api.app:app --port 8000`")
                 st.caption(f"Detail: {health_info}")
 
         st.divider()
@@ -260,7 +260,7 @@ def main() -> None:
 
     if backend == "FastAPI Server (HTTP)":
         if not healthy:
-            st.warning("Start the FastAPI server first (`uv run uvicorn src.api.app:app --port 8000`).")
+            st.warning("Start the FastAPI server first (`uv run uvicorn small_mrz.api.app:app --port 8000`).")
             st.image(image_bytes, caption=image_name, width="stretch")
             return
         with st.spinner("Calling POST /v1/mrz..."):

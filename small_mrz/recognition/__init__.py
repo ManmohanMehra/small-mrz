@@ -8,8 +8,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.recognition.recognizer import MRZRecognizer, RecognitionResult
-from src.recognition.vocab import (
+from small_mrz.recognition.recognizer import MRZRecognizer, RecognitionResult
+from small_mrz.recognition.vocab import (
     BLANK_INDEX,
     MRZ_CHARS,
     NUM_CLASSES,
@@ -20,9 +20,9 @@ from src.recognition.vocab import (
 )
 
 _LAZY = {
-    "MRZCRNN": ("src.recognition.model", "MRZCRNN"),
-    "RecognizerEvalReport": ("src.recognition.evaluate", "RecognizerEvalReport"),
-    "evaluate_recognizer_on_split": ("src.recognition.evaluate", "evaluate_recognizer_on_split"),
+    "MRZCRNN": ("small_mrz.recognition.model", "MRZCRNN"),
+    "RecognizerEvalReport": ("small_mrz.recognition.evaluate", "RecognizerEvalReport"),
+    "evaluate_recognizer_on_split": ("small_mrz.recognition.evaluate", "evaluate_recognizer_on_split"),
 }
 
 
@@ -32,7 +32,7 @@ def __getattr__(name: str) -> Any:
 
         module, attr = _LAZY[name]
         return getattr(importlib.import_module(module), attr)
-    raise AttributeError(f"module 'src.recognition' has no attribute {name!r}")
+    raise AttributeError(f"module 'small_mrz.recognition' has no attribute {name!r}")
 
 
 __all__ = [

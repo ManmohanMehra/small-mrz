@@ -9,12 +9,12 @@ import time
 
 import numpy as np
 
-from src.detector.detector import MRZDetector
-from src.detector.models import MRZBox
-from src.parser import CorrectionRecord, MRZFormat, MRZParseResult, parse_mrz
-from src.pipeline.image_validation import validate_and_decode_image
-from src.pipeline.models import MRZRegionOutput, PipelineResponse, StageTimingsMs
-from src.preprocessing.rectification import (
+from small_mrz.detector.detector import MRZDetector
+from small_mrz.detector.models import MRZBox
+from small_mrz.parser import CorrectionRecord, MRZFormat, MRZParseResult, parse_mrz
+from small_mrz.pipeline.image_validation import validate_and_decode_image
+from small_mrz.pipeline.models import MRZRegionOutput, PipelineResponse, StageTimingsMs
+from small_mrz.preprocessing.rectification import (
     DEFAULT_LINE_HEIGHT,
     DEFAULT_LINE_WIDTH,
     RectifiedMRZ,
@@ -22,7 +22,7 @@ from src.preprocessing.rectification import (
     rectify_from_bbox,
     segment_mrz_lines,
 )
-from src.recognition.recognizer import MRZRecognizer, RecognitionResult
+from small_mrz.recognition.recognizer import MRZRecognizer, RecognitionResult
 
 _TARGET_LEN_BY_LINES = {3: (30,), 2: (44, 36)}
 _MAX_FILLER_DRIFT = 8

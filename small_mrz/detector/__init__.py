@@ -1,14 +1,14 @@
 """MRZ Detector package: YOLO preprocessing, ONNX/PyTorch inference, and evaluation."""
 
-from src.detector.detector import MRZDetector
-from src.detector.evaluate import (
+from small_mrz.detector.detector import MRZDetector
+from small_mrz.detector.evaluate import (
     benchmark_cpu_latency,
     compute_ap,
     evaluate_detector_on_split,
     match_predictions,
 )
-from src.detector.models import DetectionResult, LatencyBenchmark, MRZBox, SplitEvalReport
-from src.detector.postprocess import (
+from small_mrz.detector.models import DetectionResult, LatencyBenchmark, MRZBox, SplitEvalReport
+from small_mrz.detector.postprocess import (
     compute_iou_matrix,
     decode_yolo_output,
     letterbox_image,
