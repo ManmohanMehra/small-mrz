@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Streamlit test UI for the small-mrz FastAPI service (`POST /v1/mrz`).
+"""Interactive Streamlit demo for small-mrz (standalone ONNX or FastAPI mode).
 
-Run API + UI locally:
-  1. uv run uvicorn src.api.app:app --host 127.0.0.1 --port 8000
-  2. uv run streamlit run demo/app.py
+Run standalone (no FastAPI server needed — works directly on Hugging Face Spaces):
+  uv run streamlit run demo/app.py
+
+Or connect to a running FastAPI server (`uv run uvicorn src.api.app:app --port 8000`)
+by switching Inference Mode to "FastAPI Server (HTTP)" in the sidebar.
 """
 
 from __future__ import annotations
@@ -11,6 +13,7 @@ from __future__ import annotations
 import csv
 import io
 from pathlib import Path
+import sys
 from typing import Any
 
 import httpx
@@ -18,8 +21,32 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageOps
 import streamlit as st
 
-SPLITS_DIR = Path("data/splits")
-CANONICAL_DIR = Path("data/processed/canonical")
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+SPLITS_DIR = ROOT_DIR / "data/splits"
+CANONICAL_DIR = ROOT_DIR / "data/processed/canonical"
+SPECIMEN_DIR = ROOT_DIR / "docs/samples"
+
+BUILTIN_SPECIMENS = [
+    ("Valid TD3 Passport (ICAO Specimen)", "specimen_td3_valid.jpg"),
+    ("Tampered TD3 Passport (Invalid Checksum)", "specimen_td3_invalid.jpg"),
+    ("Valid TD1 ID Card (3-Line ICAO Specimen)", "specimen_td1_valid.jpg"),
+    ("Non-MRZ Card (Zero False Positives)", "specimen_non_mrz.jpg"),
+]
+
+
+@st.cache_resource(show_spinner="Loading ONNX models...")
+def load_local_pipeline() -> Any:
+    """Load standalone CPU ONNX MRZPipeline for zero-ops local & HF Spaces inference."""
+    from src.detector.detector import MRZDetector
+    from src.pipeline.engine import MRZPipeline
+    from src.recognition.recognizer import MRZRecognizer
+
+    detector = MRZDetector(ROOT_DIR / "models/detector/mrz_yolo11n.onnx")
+    recognizer = MRZRecognizer(ROOT_DIR / "models/recognizer/mrz_crnn.onnx")
+    return MRZPipeline(detector=detector, recognizer=recognizer)
 
 
 @st.cache_data(show_spinner=False)
@@ -157,27 +184,51 @@ def render_region_details(region: dict[str, Any], idx: int) -> None:
 
 def main() -> None:
     st.set_page_config(page_title="small-mrz API Tester", layout="wide")
-    st.title("small-mrz — MRZ Recognition API Tester")
+    st.title("small-mrz — CPU-First ONNX MRZ Extractor")
 
     with st.sidebar:
-        st.header("API Connection")
-        api_url = st.text_input("FastAPI Base URL", value="http://127.0.0.1:8000")
-        healthy, health_info = check_api_health(api_url)
-        if healthy and isinstance(health_info, dict):
-            st.success(f"Connected (`{health_info.get('detector')}` + `{health_info.get('recognizer')}`)")
+        st.header("Inference Engine")
+        backend = st.radio("Mode", ["Local ONNX (Standalone)", "FastAPI Server (HTTP)"])
+
+        healthy = True
+        api_url = "http://127.0.0.1:8000"
+        if backend == "Local ONNX (Standalone)":
+            st.success("Standalone ONNX (`mrz_yolo11n.onnx` + `mrz_crnn.onnx`)")
         else:
-            st.error("API offline")
-            st.caption(f"Start server:\n`uv run uvicorn src.api.app:app --port 8000`")
-            st.caption(f"Detail: {health_info}")
+            api_url = st.text_input("FastAPI Base URL", value="http://127.0.0.1:8000")
+            healthy, health_info = check_api_health(api_url)
+            if healthy and isinstance(health_info, dict):
+                st.success(f"Connected (`{health_info.get('detector')}` + `{health_info.get('recognizer')}`)")
+            else:
+                st.error("API offline")
+                st.caption("Start server:\n`uv run uvicorn src.api.app:app --port 8000`")
+                st.caption(f"Detail: {health_info}")
 
         st.divider()
         st.header("Input Source")
-        mode = st.radio("Choose image source", ["Upload image", "Dataset sample (val/test)"])
+        catalog = load_sample_catalog()
+        source_options = ["Synthetic Specimens (Built-in)", "Upload image"]
+        if catalog:
+            source_options.append("Local dataset sample (val/test)")
+        mode = st.radio("Choose image source", source_options)
 
         image_bytes: bytes | None = None
         image_name = "upload.jpg"
 
-        if mode == "Upload image":
+        if mode == "Synthetic Specimens (Built-in)":
+            available = [
+                (label, SPECIMEN_DIR / fname)
+                for label, fname in BUILTIN_SPECIMENS
+                if (SPECIMEN_DIR / fname).is_file()
+            ]
+            if available:
+                chosen = st.selectbox("Select specimen card", options=[lbl for lbl, _ in available])
+                sample_path = next(p for lbl, p in available if lbl == chosen)
+                image_bytes = sample_path.read_bytes()
+                image_name = sample_path.name
+            else:
+                st.warning("No built-in specimen images found under docs/samples/.")
+        elif mode == "Upload image":
             uploaded = st.file_uploader(
                 "Upload passport or ID image", type=["jpg", "jpeg", "png", "webp"]
             )
@@ -185,43 +236,42 @@ def main() -> None:
                 image_bytes = uploaded.getvalue()
                 image_name = uploaded.name
         else:
-            catalog = load_sample_catalog()
-            if not catalog:
-                st.warning("No local sample images found under data/splits/.")
-            else:
-                search = st.text_input("Filter samples (e.g. IND_PASSPORT, ARE_ID, img_00702)", value="")
-                filtered = (
-                    [c for c in catalog if search.lower() in c["label"].lower()]
-                    if search.strip()
-                    else catalog
+            search = st.text_input("Filter samples (e.g. IND_PASSPORT, ARE_ID, img_00702)", value="")
+            filtered = (
+                [c for c in catalog if search.lower() in c["label"].lower()]
+                if search.strip()
+                else catalog
+            )
+            if filtered:
+                selected_label = st.selectbox(
+                    f"Select sample ({len(filtered)} matching)",
+                    options=[c["label"] for c in filtered[:250]],
                 )
-                if filtered:
-                    selected_label = st.selectbox(
-                        f"Select sample ({len(filtered)} matching)",
-                        options=[c["label"] for c in filtered[:250]],
-                    )
-                    match = next(c for c in filtered if c["label"] == selected_label)
-                    sample_path = Path(match["path"])
-                    image_bytes = sample_path.read_bytes()
-                    image_name = sample_path.name
-                else:
-                    st.info("No matching samples.")
+                match = next(c for c in filtered if c["label"] == selected_label)
+                sample_path = Path(match["path"])
+                image_bytes = sample_path.read_bytes()
+                image_name = sample_path.name
+            else:
+                st.info("No matching samples.")
 
     if image_bytes is None:
-        st.info("Upload an image or pick a dataset sample from the sidebar to test `POST /v1/mrz`.")
+        st.info("Upload an image or pick a specimen card from the sidebar.")
         return
 
-    if not healthy:
-        st.warning("Start the FastAPI server first (`uv run uvicorn src.api.app:app --port 8000`).")
-        st.image(image_bytes, caption=image_name, width="stretch")
-        return
-
-    with st.spinner("Calling POST /v1/mrz..."):
-        status_code, result = call_mrz_api(api_url, image_name, image_bytes)
-
-    if status_code != 200:
-        st.error(f"API returned HTTP {status_code}: {result.get('detail', result)}")
-        return
+    if backend == "FastAPI Server (HTTP)":
+        if not healthy:
+            st.warning("Start the FastAPI server first (`uv run uvicorn src.api.app:app --port 8000`).")
+            st.image(image_bytes, caption=image_name, width="stretch")
+            return
+        with st.spinner("Calling POST /v1/mrz..."):
+            status_code, result = call_mrz_api(api_url, image_name, image_bytes)
+        if status_code != 200:
+            st.error(f"API returned HTTP {status_code}: {result.get('detail', result)}")
+            return
+    else:
+        with st.spinner("Running ONNX MRZ pipeline..."):
+            pipeline = load_local_pipeline()
+            result = pipeline.process(image_bytes).to_dict()
 
     regions = result.get("regions", [])
     annotated_img, crop_imgs = draw_detections(image_bytes, regions)

@@ -1,0 +1,7 @@
+# Minimal CPU-only dependencies for running demo/app.py on Hugging Face Spaces (Streamlit SDK)
+httpx>=0.27.0
+numpy>=1.26.0
+onnxruntime>=1.19.0
+opencv-python-headless>=4.10.0
+pillow>=10.0.0
+streamlit>=1.40.0
