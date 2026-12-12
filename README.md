@@ -108,7 +108,7 @@ curl -X POST "http://127.0.0.1:8000/v1/mrz" \
 ```
 
 ### 4. Interactive Streamlit Demo (Standalone or FastAPI)
-Runs standalone in-process on CPU (no FastAPI server needed — includes 4 synthetic ICAO 9303 specimen cards under `docs/samples/` and `demo/requirements.txt` for one-click Hugging Face Spaces deployment):
+Runs standalone in-process on CPU (no FastAPI server needed — includes 4 public official government specimen documents under `docs/samples/` and `demo/requirements.txt` for one-click Hugging Face Spaces deployment):
 ```bash
 uv run streamlit run demo/app.py
 ```
@@ -140,7 +140,7 @@ small-mrz/
 │   ├── validation/              # ICAO 9303 check digits, date logic, traceable OCR repair
 │   └── pipeline/                # End-to-end MRZPipeline & image validation
 ├── demo/                        # Standalone & HF Spaces-ready Streamlit UI (app.py + requirements.txt)
-├── docs/                        # Synthetic ICAO 9303 specimen cards & README demo preview
+├── docs/                        # Public official specimen samples & README demo preview
 ├── scripts/                     # Model training, evaluation, and API benchmarking
 ├── tests/                       # 42 unit & API integration tests
 ├── Dockerfile

@@ -30,10 +30,10 @@ CANONICAL_DIR = ROOT_DIR / "data/processed/canonical"
 SPECIMEN_DIR = ROOT_DIR / "docs/samples"
 
 BUILTIN_SPECIMENS = [
-    ("Valid TD3 Passport (ICAO Specimen)", "specimen_td3_valid.jpg"),
-    ("Tampered TD3 Passport (Invalid Checksum)", "specimen_td3_invalid.jpg"),
-    ("Valid TD1 ID Card (3-Line ICAO Specimen)", "specimen_td1_valid.jpg"),
-    ("Non-MRZ Card (Zero False Positives)", "specimen_non_mrz.jpg"),
+    ("Dutch Passport Specimen (Valid TD3)", "specimen_td3_valid.jpg"),
+    ("German ID Card Specimen (Valid TD1)", "specimen_td1_valid.jpg"),
+    ("Hungarian ID Specimen (Invalid Composite Checksum)", "specimen_td1_invalid.jpg"),
+    ("UK Driving Licence Specimen (Non-MRZ)", "specimen_non_mrz.jpg"),
 ]
 
 
