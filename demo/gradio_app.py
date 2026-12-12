@@ -15,6 +15,16 @@ from typing import Any
 import gradio as gr
 from PIL import Image, ImageDraw, ImageOps
 
+try:
+    import spaces
+
+    _maybe_gpu = spaces.GPU
+except ImportError:  # Local runs outside Hugging Face ZeroGPU
+
+    def _maybe_gpu(fn):  # type: ignore[misc]
+        return fn
+
+
 from small_mrz import create_pipeline
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -105,6 +115,7 @@ def _format_summary(result: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+@_maybe_gpu
 def run_mrz(image: Image.Image | None, conf_threshold: float) -> tuple[Image.Image | None, str, dict[str, Any]]:
     if image is None:
         return None, "Upload a passport/ID image or click a specimen example below.", {}

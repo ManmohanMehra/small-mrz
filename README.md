@@ -1,5 +1,9 @@
 # small-mrz
 
+[![PyPI](https://img.shields.io/pypi/v/small-mrz?color=blue)](https://pypi.org/project/small-mrz/)
+[![Live Demo](https://img.shields.io/badge/🤗%20Hugging%20Face-Live%20Demo-yellow)](https://huggingface.co/spaces/manuxe/small-mrz)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 **Lightweight, CPU-first MRZ (Machine Readable Zone) detection, recognition, and deterministic ICAO 9303 validation in ~40 ms using ONNX Runtime.**
 
 `small-mrz` replaces heavy multi-framework OCR stacks (e.g., PaddleOCR) with two compact, independent ONNX models (`15.9 MB` total) and a deterministic Python parser/validator supporting **TD1** (ID cards, 3x30), **TD2** (travel documents, 2x36), and **TD3** (passports, 2x44). No PyTorch or Ultralytics is imported at runtime.
