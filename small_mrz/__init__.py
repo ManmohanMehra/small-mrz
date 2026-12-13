@@ -14,7 +14,7 @@ from small_mrz.pipeline.engine import MRZPipeline
 from small_mrz.pipeline.models import PipelineResponse
 from small_mrz.recognition.recognizer import MRZRecognizer
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 _DETECTOR_REL = Path("models/detector/mrz_yolo11n.onnx")
 _RECOGNIZER_REL = Path("models/recognizer/mrz_crnn.onnx")

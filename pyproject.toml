@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "small-mrz"
-version = "0.1.1"
+version = "0.1.2"
 description = "Lightweight CPU-first MRZ detection, recognition, and deterministic ICAO 9303 validation using ONNX Runtime."
 readme = "README.md"
 license = { file = "LICENSE" }

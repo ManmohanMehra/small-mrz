@@ -13,6 +13,31 @@
 
 ---
 
+## What is an MRZ?
+
+The **Machine Readable Zone (MRZ)** is the 2–3 line monospaced text block at the bottom of passports, ID cards, and travel documents (e.g., `P<UTOERIKSSON<<ANNA<MARIA<<<...`). Defined by **ICAO Doc 9303** (printed in OCR-B), it lets border-control and check-in systems read structured identity fields without manual entry.
+
+| Format | Typical Application | Layout |
+|---|---|---|
+| **TD1** | National ID cards, residence permits | 3 lines × 30 characters |
+| **TD2** | Certain official travel documents | 2 lines × 36 characters |
+| **TD3** | Passports | 2 lines × 44 characters |
+
+Each line encodes fixed-position fields (document type, issuing country, name, document number, nationality, date of birth, sex, and expiry date), using `<` as a filler and field separator (`SURNAME<<GIVEN<NAMES`).
+
+### How ICAO 9303 Check-Digit Validation Works
+Specific fields (**document number**, **date of birth**, **expiry date**, and optional data on TD3) carry individual check digits, plus a **composite check digit** spanning multiple fields (fields like surname/given names and nationality do not have individual check digits):
+
+1. Map characters to values: `0–9` → `0–9`, `A–Z` → `10–35`, `<` → `0`
+2. Multiply by repeating weights **`7, 3, 1, 7, 3, 1, ...`**
+3. Take **sum mod 10** — e.g., `520727`: `5×7 + 2×3 + 0×1 + 7×7 + 2×3 + 7×1 = 103` → check digit **`3`**
+
+> Check-digit validation is an error-detection mechanism, not a guarantee of OCR accuracy or document authenticity — a passing check means the extracted characters satisfy ICAO 9303 checksum rules.
+
+Real-world captures are often tilted, blurred, unevenly lit, or overlaid with security patterns, causing OCR confusions (`0`/`O`, `1`/`I`, `5`/`S`, `8`/`B`). `small-mrz` handles detection, deskew/segmentation, OCR, and deterministic ICAO 9303 validation on CPU in ~40 ms.
+
+---
+
 ## Highlights
 
 - **Fast CPU-only inference:** `~40–49 ms` mean end-to-end latency on CPU (`~20–24 FPS`).
