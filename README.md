@@ -44,7 +44,7 @@ Real-world captures are often tilted, blurred, unevenly lit, or overlaid with se
 - **Compact runtime footprint:** `10.0 MB` YOLO11n detector (`mrz_yolo11n.onnx`) + `5.9 MB` CRNN+BiLSTM+CTC recognizer (`mrz_crnn.onnx`), bundled in the PyPI wheel.
 - **Zero false positives on non-MRZ documents:** `100.0%` negative specificity on non-MRZ inputs.
 - **Deterministic ICAO 9303 validation:** Strict `7-3-1` check-digit verification, date/century validation, and traceable constrained OCR repairs that preserve `recognition.raw_lines` untouched alongside `corrected_lines`.
-- **Ready to deploy:** Ships with CLI (`small-mrz`), Python API (`extract_mrz` / `MRZPipeline`), FastAPI server (`small_mrz.api.app`), Streamlit UI (`demo/app.py`), and `Dockerfile`. Need ~3.8× higher concurrent throughput (`~79 RPS`, `~20.7 ms` latency, `38%` less RAM)? See the companion Rust server: **[small-mrz-rs](https://github.com/ManmohanMehra/small-mrz-rs)**.
+- **Ready to deploy:** Ships with CLI (`small-mrz`), Python API (`extract_mrz` / `MRZPipeline`), FastAPI server (`small_mrz.api.app`), Streamlit UI (`demo/app.py`), and `Dockerfile`. Need ~3.8× higher concurrent throughput (`~79 RPS`, `~20.7 ms` latency, `38%` less RAM)? See the companion Rust server: **[small-mrz-rs](https://github.com/ManmohanMehra/small-mrz-rs)** ([crates.io](https://crates.io/crates/small-mrz-rs)).
 
 ---
 
