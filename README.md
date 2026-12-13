@@ -2,6 +2,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/small-mrz?color=blue)](https://pypi.org/project/small-mrz/)
 [![Live Demo](https://img.shields.io/badge/🤗%20Hugging%20Face-Live%20Demo-yellow)](https://huggingface.co/spaces/manuxe/small-mrz)
+[![Rust Server](https://img.shields.io/badge/Rust%20Server-small--mrz--rs-orange)](https://github.com/ManmohanMehra/small-mrz-rs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/ManmohanMehra/small-mrz/blob/main/LICENSE)
 
 **Lightweight, CPU-first MRZ (Machine Readable Zone) detection, recognition, and deterministic ICAO 9303 validation in ~40 ms using ONNX Runtime.**
@@ -18,7 +19,7 @@
 - **Compact runtime footprint:** `10.0 MB` YOLO11n detector (`mrz_yolo11n.onnx`) + `5.9 MB` CRNN+BiLSTM+CTC recognizer (`mrz_crnn.onnx`), bundled in the PyPI wheel.
 - **Zero false positives on non-MRZ documents:** `100.0%` negative specificity on non-MRZ inputs.
 - **Deterministic ICAO 9303 validation:** Strict `7-3-1` check-digit verification, date/century validation, and traceable constrained OCR repairs that preserve `recognition.raw_lines` untouched alongside `corrected_lines`.
-- **Ready to deploy:** Ships with CLI (`small-mrz`), Python API (`extract_mrz` / `MRZPipeline`), FastAPI server (`small_mrz.api.app`), Streamlit UI (`demo/app.py`), and `Dockerfile`.
+- **Ready to deploy:** Ships with CLI (`small-mrz`), Python API (`extract_mrz` / `MRZPipeline`), FastAPI server (`small_mrz.api.app`), Streamlit UI (`demo/app.py`), and `Dockerfile`. Need ~3.8× higher concurrent throughput (`~79 RPS`, `~20.7 ms` latency, `38%` less RAM)? See the companion Rust server: **[small-mrz-rs](https://github.com/ManmohanMehra/small-mrz-rs)**.
 
 ---
 
